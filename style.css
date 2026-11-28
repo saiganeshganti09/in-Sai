@@ -4135,28 +4135,26 @@ select:focus-visible {
 
 /* =========================================================
    IN SAI — NAVBAR + LOGO SIZE ONLY
-   ORIGINAL CSS ABOVE IS PRESERVED
+   Original application styling and functionality preserved
    ========================================================= */
 
-/* Balanced navbar: slightly larger, but not oversized */
+/* Desktop navbar */
 .navbar {
-    height: 108px;
-    min-height: 108px;
+    height: 120px;
+    min-height: 120px;
     padding: 0 28px;
 
     border: 1px solid rgba(155, 38, 56, 0.55);
     border-radius: 16px;
 }
 
-/* Make the actual In SAI image larger.
-   !important is required because index.html currently gives
-   the image inline width/height values. */
+/* Larger In SAI logo */
 .navbar .logo img,
 .navbar .logo > img {
-    width: 235px !important;
-    height: 70px !important;
+    width: 360px !important;
+    height: 115px !important;
     max-width: none !important;
-    max-height: 70px !important;
+    max-height: 115px !important;
     object-fit: contain !important;
     object-position: left center !important;
     display: block !important;
@@ -4169,56 +4167,51 @@ select:focus-visible {
     flex-shrink: 0;
 }
 
-/* Slightly increase the three navigation tabs */
-.navbar nav,
-nav {
+/* Navbar navigation only — avoid changing other nav elements */
+.navbar nav {
     gap: 7px;
 }
 
-.navbar nav a,
-nav a {
+.navbar nav a {
     padding: 12px 19px;
     min-height: 46px;
     font-size: 14px;
 
-    /* Subtle maroon border around each navigation tab */
     border: 1px solid rgba(155, 38, 56, 0.32);
     border-radius: 11px;
 }
 
-/* Stronger border for the selected tab */
-.navbar nav a.active,
-nav a.active {
+/* Active navbar tab */
+.navbar nav a.active {
     border: 1px solid rgba(192, 74, 91, 0.75);
     background: rgba(155, 38, 56, 0.20);
 }
 
-/* Keep the existing underline */
-nav a.active::after {
+/* Keep the existing active-tab underline */
+.navbar nav a.active::after {
     bottom: 3px;
 }
 
 
 /* =========================================================
-   TABLET — LOGO / NAV ONLY
+   TABLET — NAVBAR / LOGO
    ========================================================= */
 
 @media (max-width: 900px) {
 
     .navbar {
-        height: 100px;
-        min-height: 100px;
+        height: 110px;
+        min-height: 110px;
     }
 
     .navbar .logo img,
     .navbar .logo > img {
-        width: 215px !important;
-        height: 64px !important;
-        max-height: 64px !important;
+        width: 290px !important;
+        height: 95px !important;
+        max-height: 95px !important;
     }
 
-    .navbar nav a,
-    nav a {
+    .navbar nav a {
         padding: 11px 16px;
         min-height: 44px;
         font-size: 13px;
@@ -4227,19 +4220,27 @@ nav a.active::after {
 
 
 /* =========================================================
-   MOBILE — LOGO ONLY
-   Existing mobile functionality remains untouched
+   MOBILE — LOGO
+   Keep the existing mobile navigation-hiding behaviour.
    ========================================================= */
 
 @media (max-width: 600px) {
 
+    .navbar {
+        height: 100px;
+        min-height: 100px;
+        padding: 0 14px;
+    }
+
     .navbar .logo img,
     .navbar .logo > img {
-        width: 185px !important;
-        height: 58px !important;
-        max-height: 58px !important;
+        width: 220px !important;
+        height: 80px !important;
+        max-height: 80px !important;
     }
 }
+
+
 /* =========================================================
    IN SAI — CANDIDATE ACTION BUTTON POLISH
    View Profile + Add to Talent Pool
